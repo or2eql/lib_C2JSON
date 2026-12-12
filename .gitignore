@@ -1,0 +1,29 @@
+# Build-Verzeichnisse
+/build/
+/cmake-build-*/
+
+# IDE
+/.idea/
+
+# Test-Binaries und Shared Objects (werden von den Makefiles in tests/ erzeugt)
+*.o
+*.so
+*.a
+/tests/all/test-all-cases
+/tests/c2json/test-01
+/tests/c2json/test-02
+/tests/c2json/test-edge-cases
+/tests/hotplugging/test_hotplug
+/tests/network/c2json_server
+/tests/network/test-client
+/tests/network/test-dlclose
+/tests/network/test-exit
+/tests/network/test-threads
+/tests/state-machine/test-01
+/tests/state-machine/test-02
+/tests/state-machine/test-edge-cases
+
+# Alte Sicherungen
+/network/old/
+/tests/network/old/
+*.old
