@@ -5,7 +5,7 @@ Thread-sichere C11/POSIX-Laufzeitbibliothek für strukturiertes C-Objekt-/JSON-M
 ## Kern-Features
 
 - **C2JSON AST & Sphere-GC** ([`c2json/`](c2json/)): `OBJ`, `ARY`, `ATOM`, `GEN` und `CORE` mit per-Objekt-Locking (`c2json_core_lock()` / `c2json_core_unlock()`) sowie sauberem `dlclose()`-Cleanup beim Teardown.
-- **Strike-by-Default Sicherheits-Policy & Auth** ([`c2json/policy.h`](c2json/policy.h)):
+- **Strict-by-Default Sicherheits-Policy & Auth** ([`c2json/policy.h`](c2json/policy.h)):
   - Kein globaler Zustand: jede Policy (`c2json_policy`) und jedes Cookie (`c2json_cookie`) ist ein referenzgezähltes, mutex-geschütztes Objekt (`c2json_policy_init`, `c2json_policy_retain`, `c2json_policy_destroy`).
   - `@lib`-Plugins werden standardmäßig nur als reine `.so`-Dateinamen aus einem explizit konfigurierten `plugin_dir` akzeptiert; `@name`-Lookups im Hauptprozess erfordern eine explizite Allowlist (`c2json_policy_allow_symbol`).
   - Nicht-Loopback-Server-Binds erfordern ein `X-C2JSON-Cookie` (16–128 sichtbare ASCII-Zeichen); Vergleiche erfolgen per Konstantzeit-Check (`c2json_cookie_equal`).
